@@ -1,0 +1,335 @@
+{
+  "entityRef": {
+    "kind": "component",
+    "name": "wimbi",
+    "namespace": "default"
+  },
+  "generatedDateTimeUtc": "2026-12-03T00:00:00.000Z",
+  "scorePercent": 91,
+  "scoreLabel": "Green",
+  "scoreSuccess": "success",
+  "scoringReviewer": "Pending team lead review meeting",
+  "scoringReviewDate": null,
+  "areaScores": [
+    {
+      "id": 90000,
+      "title": "Documentation",
+      "weight": 20,
+      "scorePercent": 95,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
+      "scoreEntries": [
+        {
+          "id": 90001,
+          "title": "README & Setup Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Comprehensive setup and usage documentation",
+          "details": "README is solid - purpose, what's built vs not, local run two ways, CI badges."
+        },
+        {
+          "id": 90002,
+          "title": "Architecture Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "almost-success",
+          "scoreHints": "System architecture and design documentation",
+          "details": "Mixed bag - the standard headers at the top of architecture.md were never filled in, but there's a lot of good, real detail further down (caching, report perf, warehouse mapping). Needs a tidy-up, not a rewrite."
+        },
+        {
+          "id": 90003,
+          "title": "Project Overview",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "High-level overview describing the application's purpose, scope and audience",
+          "details": "Clear on what it is, who owns it (BI), and what's live vs planned."
+        },
+        {
+          "id": 90004,
+          "title": "Runbooks & Operations",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Operational procedures and troubleshooting guides",
+          "details": "runbook.md is dated and names who owns what (BI vs DevOps vs the warehouse team) - actually useful for an on-call handoff."
+        },
+        {
+          "id": 90005,
+          "title": "Error Log Reference & Recovery Guide",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Common error logs documented with their meaning and recovery steps",
+          "details": "troubleshooting.md is the real deal - actual error strings from actual incidents (CreateContainerConfigError, password drift after Argo renders), not placeholder text."
+        }
+      ]
+    },
+    {
+      "id": 90100,
+      "title": "Monitoring",
+      "weight": 29,
+      "scorePercent": 76,
+      "scoreLabel": "Green",
+      "scoreSuccess": "almost-success",
+      "scoreEntries": [
+        {
+          "id": 90101,
+          "title": "Application Monitoring",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Comprehensive application performance monitoring",
+          "details": "Prometheus metrics on /metrics (requests, errors, latency), correlation ids on every log line. Good baseline."
+        },
+        {
+          "id": 90103,
+          "title": "Alerting & Notifications",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 0,
+          "scoreSuccess": "failure",
+          "scoreHints": "Proactive alerting on key metrics",
+          "details": "Not done - monitoring.md says straight out that alert thresholds still need to be defined."
+        },
+        {
+          "id": 90104,
+          "title": "Health Checks & Dashboards",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "almost-success",
+          "scoreHints": "Health endpoints and monitoring dashboards",
+          "details": "Probes are fine (/healthz, /readyz wired to Helm). Dashboards section of monitoring.md is still a TODO though."
+        },
+        {
+          "id": 90105,
+          "title": "Error Tracking (Sentry)",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Sentry integration added for error tracking and reporting",
+          "details": "Sentry's wired up properly (on when SENTRY_DSN is set), catalog has the project slug annotation too."
+        },
+        {
+          "id": 90106,
+          "title": "Elastic APM Integration",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Elastic APM integrated for distributed tracing and performance monitoring",
+          "details": "APM middleware is actually in main.py, not just an env var sitting unused - it's hooked up to the cluster's apm-server."
+        },
+        {
+          "id": 90107,
+          "title": "Log Collection (Elastic Autodiscovery Annotation)",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Logs collected via Elastic autodiscovery annotation on pods",
+          "details": "co.elastic.logs annotations are there in the chart, multiline matching included for the JSON logs."
+        },
+        {
+          "id": 90108,
+          "title": "Monitoring Dashboard Links",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 1,
+          "scoreSuccess": "almost-failure",
+          "scoreHints": "Links to monitoring dashboards added to catalog/documentation",
+          "details": "We only have the APM dashboard link (next item) - nothing for general metrics/logs yet."
+        },
+        {
+          "id": 90109,
+          "title": "APM Dashboard Links",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Links to APM dashboards added to catalog/documentation",
+          "details": "APM dashboard link is right there in the catalog annotations."
+        }
+      ]
+    },
+    {
+      "id": 90200,
+      "title": "Quality",
+      "weight": 23,
+      "scorePercent": 96,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
+      "scoreEntries": [
+        {
+          "id": 90201,
+          "title": "Bugs",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Reliability issues detected by static analysis",
+          "details": "Sonar: 0 bugs, A rating."
+        },
+        {
+          "id": 90202,
+          "title": "Vulnerabilities",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "almost-success",
+          "scoreHints": "Exploitable security issues detected by static analysis",
+          "details": "2 open vulnerabilities on Sonar, knocks the security rating to a B."
+        },
+        {
+          "id": 90203,
+          "title": "Coverage",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Percentage of code covered by automated tests",
+          "details": "94.6% coverage, which is high for a ~56k line codebase."
+        },
+        {
+          "id": 90204,
+          "title": "Duplications",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Percentage of duplicated lines of code",
+          "details": "0.3% duplication, basically nothing."
+        },
+        {
+          "id": 90205,
+          "title": "Code Smells",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Maintainability issues detected by static analysis",
+          "details": "1251 smells sounds like a lot but it's an A maintainability rating once you weigh it against the codebase size."
+        },
+        {
+          "id": 90206,
+          "title": "Hotspots",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Security-sensitive code requiring manual review",
+          "details": "0 hotspots, A rating."
+        }
+      ]
+    },
+    {
+      "id": 90300,
+      "title": "Security",
+      "weight": 14,
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
+      "scoreEntries": [
+        {
+          "id": 90301,
+          "title": "Security Scanning",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Automated security vulnerability scanning",
+          "details": "MegaLinter (cupcake, so it includes the security linters) on every PR, Sonar scan too."
+        },
+        {
+          "id": 90302,
+          "title": "Authentication & Authorization",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Proper identity and access management",
+          "details": "Keycloak handles who you are, but authorization is its own thing on top - a proper permission/role model in the app itself (see access.md). Good separation."
+        },
+        {
+          "id": 90305,
+          "title": "Dependabot Automated Dependency Updates",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Dependabot PRs automatically created, reviewed and merged",
+          "details": "Dependabot covers actions, pip and docker, weekly."
+        },
+        {
+          "id": 90306,
+          "title": "Single Sign-On (SSO)",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Application secured with centralized Single Sign-On",
+          "details": "Keycloak realm OneAcreFund, only wimbi_admin role gets past the login page. No passwords of our own."
+        }
+      ]
+    },
+    {
+      "id": 90500,
+      "title": "Operations",
+      "weight": 14,
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
+      "scoreEntries": [
+        {
+          "id": 90502,
+          "title": "Support Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Support procedures and knowledge base",
+          "details": "troubleshooting.md + runbook.md cover this well, escalation paths included."
+        },
+        {
+          "id": 90505,
+          "title": "Kubernetes Discoverability (Backstage)",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Kubernetes pods/workloads discoverable via the Backstage Kubernetes plugin",
+          "details": "kubernetes-label-selector and namespace annotations are both set."
+        },
+        {
+          "id": 90506,
+          "title": "ArgoCD Sync Status",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "ArgoCD application sync status captured and visible",
+          "details": "argocd/app-selector and instance-name are set, shows up fine in Backstage."
+        },
+        {
+          "id": 90507,
+          "title": "Feedback Channels",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Configured channels for collecting user/stakeholder feedback",
+          "details": "There's an actual feedback feature built in - star ratings, an ideas board, a responses view for the team. Better than most."
+        }
+      ]
+    }
+  ]
+}
