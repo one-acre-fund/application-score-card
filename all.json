@@ -4,12 +4,12 @@
       "kind": "component",
       "name": "abarimyi-api"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.207Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.379Z",
     "scorePercent": 58,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.207Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.379Z",
     "areaScores": [
       {
         "id": 70000,
@@ -53,12 +53,12 @@
       "kind": "component",
       "name": "abarimyi-office"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.208Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.380Z",
     "scorePercent": 58,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.208Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.380Z",
     "areaScores": [
       {
         "id": 70000,
@@ -102,12 +102,12 @@
       "kind": "component",
       "name": "client-360"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.208Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.380Z",
     "scorePercent": 13,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.208Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.380Z",
     "areaScores": [
       {
         "id": 90000,
@@ -151,12 +151,12 @@
       "kind": "component",
       "name": "hr-support-api"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.208Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.380Z",
     "scorePercent": 54,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.208Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.380Z",
     "areaScores": [
       {
         "id": 90000,
@@ -200,12 +200,12 @@
       "kind": "component",
       "name": "hr-support-web"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.209Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.380Z",
     "scorePercent": 59,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.209Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.380Z",
     "areaScores": [
       {
         "id": 90000,
@@ -249,12 +249,12 @@
       "kind": "component",
       "name": "mabza"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.209Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.381Z",
     "scorePercent": 34,
     "scoreLabel": "Yellow",
     "scoreSuccess": "almost-failure",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.209Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.381Z",
     "areaScores": [
       {
         "id": 100000,
@@ -298,12 +298,12 @@
       "kind": "component",
       "name": "mbaza"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.210Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.381Z",
     "scorePercent": 73,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.210Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.381Z",
     "areaScores": [
       {
         "id": 80000,
@@ -347,12 +347,12 @@
       "kind": "component",
       "name": "mbaza-core"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.210Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.381Z",
     "scorePercent": 85,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.210Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.381Z",
     "areaScores": [
       {
         "id": 80000,
@@ -396,12 +396,12 @@
       "kind": "component",
       "name": "recruitmentplatform-backend"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.210Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.382Z",
     "scorePercent": 77,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.210Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.382Z",
     "areaScores": [
       {
         "id": 60000,
@@ -445,12 +445,12 @@
       "kind": "component",
       "name": "recruitmentplatform-frontend"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.210Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.382Z",
     "scorePercent": 80,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.210Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.382Z",
     "areaScores": [
       {
         "id": 50000,
@@ -492,14 +492,63 @@
   {
     "entityRef": {
       "kind": "component",
+      "name": "wimbi"
+    },
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.382Z",
+    "scorePercent": 91,
+    "scoreLabel": "Green",
+    "scoreSuccess": "success",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.382Z",
+    "areaScores": [
+      {
+        "id": 90000,
+        "title": "Documentation",
+        "scorePercent": 95,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90100,
+        "title": "Monitoring",
+        "scorePercent": 76,
+        "scoreLabel": "Green",
+        "scoreSuccess": "almost-success"
+      },
+      {
+        "id": 90200,
+        "title": "Quality",
+        "scorePercent": 96,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90300,
+        "title": "Security",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90500,
+        "title": "Operations",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      }
+    ]
+  },
+  {
+    "entityRef": {
+      "kind": "component",
       "name": "zs-cockpit-api"
     },
-    "generatedDateTimeUtc": "2026-11-26T11:35:15.210Z",
+    "generatedDateTimeUtc": "2026-12-03T02:21:23.382Z",
     "scorePercent": 291,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
-    "scoringReviewer": "orchide",
-    "scoringReviewDate": "2026-11-26T11:35:15.210Z",
+    "scoringReviewer": "abbas-abdulganiy",
+    "scoringReviewDate": "2026-12-03T02:21:23.382Z",
     "areaScores": [
       {
         "id": 70000,
