@@ -20,10 +20,10 @@
           "title": "README & Setup Documentation",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "Comprehensive setup and usage documentation",
-          "details": "TODO: Add setup instructions to your readme",
+          "details": "Setup is present and well layed out",
           "scoreLabel": "Red"
         },
         {
@@ -31,10 +31,10 @@
           "title": "Architecture Documentation",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 3,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "System architecture and design documentation",
-          "details": "System architecture avaialble via Notion",
+          "details": "System architecture avaialble via Githuba",
           "scoreLabel": "Red"
         },
         {
@@ -45,7 +45,7 @@
           "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "High-level overview describing the application's purpose, scope and audience",
-          "details": "Project overview available on Notion",
+          "details": "Project overview available on Github",
           "scoreLabel": "Red"
         },
         {
@@ -64,10 +64,10 @@
           "title": "Error Log Reference & Recovery Guide",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 3,
           "scoreSuccess": "failure",
           "scoreHints": "Common error logs documented with their meaning and recovery steps",
-          "details": "TODO: Add common error logs documented with their meaning and recovery steps",
+          "details": "Common error logs are referenced and documented on Github",
           "scoreLabel": "Red"
         }
       ],
@@ -96,10 +96,10 @@
           "title": "Health Checks & Dashboards",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "Health endpoints and monitoring dashboards",
-          "details": "TODO: With the help of @ivy.nzioka setup a dashboard",
+          "details": "Health endpoints available",
           "scoreLabel": "Red"
         },
         {
@@ -107,10 +107,10 @@
           "title": "Error Tracking (Sentry)",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 1,
+          "scorePercent": 3,
           "scoreSuccess": "failure",
           "scoreHints": "Sentry integration added for error tracking and reporting",
-          "details": "TODO: I see a sentry project but it is not integrated to the app",
+          "details": "Found sentry project ",
           "scoreLabel": "Red"
         },
         {
@@ -140,10 +140,10 @@
           "title": "Monitoring Dashboard Links",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 3,
           "scoreSuccess": "failure",
           "scoreHints": "Links to monitoring dashboards added to catalog/documentation",
-          "details": "TODO: Add links to monitoring dashboards in the catalog/documentation",
+          "details": "Found Dashboard Links with in the documentation",
           "scoreLabel": "Red"
         },
         {
@@ -183,10 +183,10 @@
           "title": "Vulnerabilities",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 4,
+          "scorePercent": 1,
           "scoreSuccess": "success",
           "scoreHints": "Exploitable security issues detected by static analysis",
-          "details": "",
+          "details": "Static code analysis isn't providing feedback on this ",
           "scoreLabel": "Green"
         },
         {
@@ -194,10 +194,10 @@
           "title": "Coverage",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 4,
+          "scorePercent": 0,
           "scoreSuccess": "success",
           "scoreHints": "Percentage of code covered by automated tests",
-          "details": "",
+          "details": "No report on coverage",
           "scoreLabel": "Green"
         },
         {
@@ -205,10 +205,10 @@
           "title": "Duplications",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 4,
+          "scorePercent": 0,
           "scoreSuccess": "success",
           "scoreHints": "Percentage of duplicated lines of code",
-          "details": "",
+          "details": "No report on Duplications",
           "scoreLabel": "Green"
         },
         {
@@ -216,10 +216,10 @@
           "title": "Code Smells",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 4,
+          "scorePercent": 0,
           "scoreSuccess": "success",
           "scoreHints": "Maintainability issues detected by static analysis",
-          "details": "",
+          "details": "No report on Codesmells",
           "scoreLabel": "Green"
         },
         {
