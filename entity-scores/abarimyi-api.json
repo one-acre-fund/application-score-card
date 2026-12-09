@@ -20,10 +20,10 @@
           "title": "README & Setup Documentation",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "Comprehensive setup and usage documentation",
-          "details": "TODO: Add setup instructions to your readme",
+          "details": "Well documented on Github",
           "scoreLabel": "Red"
         },
         {
@@ -31,10 +31,10 @@
           "title": "Architecture Documentation",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 3,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "System architecture and design documentation",
-          "details": "System architecture avaialble via Notion",
+          "details": "System architecture avaialble via Github",
           "scoreLabel": "Red"
         },
         {
@@ -45,7 +45,7 @@
           "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "High-level overview describing the application's purpose, scope and audience",
-          "details": "Project overview available on Notion",
+          "details": "Project overview available on Github",
           "scoreLabel": "Red"
         },
         {
@@ -53,10 +53,10 @@
           "title": "Runbooks & Operations",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 2,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "Operational procedures and troubleshooting guides",
-          "details": "Two Operation Runbooks were found in repo ",
+          "details": "Found comprehensive runbooks and trouble shooting guides of known issues",
           "scoreLabel": "Red"
         },
         {
@@ -64,10 +64,10 @@
           "title": "Error Log Reference & Recovery Guide",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 3,
           "scoreSuccess": "failure",
           "scoreHints": "Common error logs documented with their meaning and recovery steps",
-          "details": "TODO: Add common error logs documented with their meaning and recovery steps",
+          "details": "Common errors documented on github",
           "scoreLabel": "Red"
         }
       ],
@@ -96,10 +96,10 @@
           "title": "Health Checks & Dashboards",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 4,
           "scoreSuccess": "failure",
           "scoreHints": "Health endpoints and monitoring dashboards",
-          "details": "TODO: With the help of @ivy.nzioka setup a dashboard",
+          "details": "Health check available on elastic",
           "scoreLabel": "Red"
         },
         {
@@ -151,10 +151,10 @@
           "title": "APM Dashboard Links",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 0,
+          "scorePercent": 3,
           "scoreSuccess": "failure",
           "scoreHints": "Links to APM dashboards added to catalog/documentation",
-          "details": "TODO: Add links to APM dashboards in the catalog/documentation",
+          "details": "Saw dashboard links and they load in dev env",
           "scoreLabel": "Red"
         }
       ],
