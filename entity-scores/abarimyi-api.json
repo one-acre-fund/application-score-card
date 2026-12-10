@@ -1,350 +1,335 @@
 {
   "entityRef": {
     "kind": "component",
-    "name": "abarimyi-api"
+    "name": "abarimyi-api",
+    "namespace": "default"
   },
-  "generatedDateTimeUtc": "2026-10-09T09:54:14.914Z",
-  "scorePercent": 43,
-  "scoreLabel": "Yellow",
-  "scoreSuccess": "almost-failure",
-  "scoringReviewer": "GitHub Action",
-  "scoringReviewDate": "2026-10-09T09:54:14.914Z",
+  "generatedDateTimeUtc": "2026-12-10T00:00:00.000Z",
+  "scorePercent": 94,
+  "scoreLabel": "Green",
+  "scoreSuccess": "success",
+  "scoringReviewer": "Pending team lead review meeting",
+  "scoringReviewDate": null,
   "areaScores": [
     {
-      "id": 70000,
+      "id": 90000,
       "title": "Documentation",
       "weight": 20,
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
       "scoreEntries": [
         {
-          "id": 70001,
+          "id": 90001,
           "title": "README & Setup Documentation",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "Comprehensive setup and usage documentation",
-          "details": "Well documented on Github",
-          "scoreLabel": "Red"
+          "details": "One of the best READMEs in the catalog - clear audience table, scope boundaries, local setup, links out to the HLD."
         },
         {
-          "id": 70002,
+          "id": 90002,
           "title": "Architecture Documentation",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "System architecture and design documentation",
-          "details": "System architecture avaialble via Github",
-          "scoreLabel": "Red"
+          "details": "architecture.md gives the whole picture in one paragraph, then links out to per-subsystem pages (jobs, bulk-import, reconciliation). Real depth, not boilerplate."
         },
         {
-          "id": 70003,
+          "id": 90003,
           "title": "Project Overview",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "High-level overview describing the application's purpose, scope and audience",
-          "details": "Project overview available on Github",
-          "scoreLabel": "Red"
+          "details": "README is explicit about who it's for and what's in/out of scope (never writes to Fineract/Odoo per ADR-020)."
         },
         {
-          "id": 70004,
+          "id": 90004,
           "title": "Runbooks & Operations",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "Operational procedures and troubleshooting guides",
-          "details": "Found comprehensive runbooks and trouble shooting guides of known issues",
-          "scoreLabel": "Red"
+          "details": "173-line runbooks.md, cross-linked with monitoring and error-reference rather than standalone."
         },
         {
-          "id": 70005,
+          "id": 90005,
           "title": "Error Log Reference & Recovery Guide",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 3,
-          "scoreSuccess": "failure",
+          "scorePercent": 4,
+          "scoreSuccess": "success",
           "scoreHints": "Common error logs documented with their meaning and recovery steps",
-          "details": "Common errors documented on github",
-          "scoreLabel": "Red"
+          "details": "error-reference.md quotes actual error messages verbatim so you can grep logs/Sentry/Kibana for them directly. Genuinely useful, not generic."
         }
-      ],
-      "scorePercent": 0,
-      "scoreLabel": "Red",
-      "scoreSuccess": "failure"
+      ]
     },
     {
-      "id": 70100,
+      "id": 90100,
       "title": "Monitoring",
       "weight": 29,
+      "scorePercent": 86,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
       "scoreEntries": [
         {
-          "id": 70103,
+          "id": 90101,
+          "title": "Application Monitoring",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Comprehensive application performance monitoring",
+          "details": "Rich custom Prometheus metrics beyond the basics - ingest staleness, write-ledger in-doubt counts, outbox depth, data quality. Someone clearly thought about what could actually break."
+        },
+        {
+          "id": 90103,
           "title": "Alerting & Notifications",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 0,
           "scoreSuccess": "failure",
           "scoreHints": "Proactive alerting on key metrics",
-          "details": "TODO: With the help of @ivy.nzioka setup alerts for the app",
-          "scoreLabel": "Red"
+          "details": "monitoring.md says it straight: 'Not in place yet'. A full proposed alert table exists though, so this is a config task, not a design gap."
         },
         {
-          "id": 70104,
+          "id": 90104,
           "title": "Health Checks & Dashboards",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "Health endpoints and monitoring dashboards",
-          "details": "Health check available on elastic",
-          "scoreLabel": "Red"
+          "details": "/healthz and /readyz are meaningfully different (readyz distinguishes degraded vs down), plus real dashboard links in the catalog."
         },
         {
-          "id": 70105,
+          "id": 90105,
           "title": "Error Tracking (Sentry)",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 1,
-          "scoreSuccess": "failure",
+          "scorePercent": 4,
+          "scoreSuccess": "success",
           "scoreHints": "Sentry integration added for error tracking and reporting",
-          "details": "TODO: I see a sentry project but it is not integrated to the app",
-          "scoreLabel": "Red"
+          "details": "Wired and confirmed actually reporting - docs name a specific check date (2026-11-25) with real event counts from dev/UAT."
         },
         {
-          "id": 70106,
+          "id": 90106,
           "title": "Elastic APM Integration",
-          "weight": 5,
+          "weight": 4,
           "isOptional": false,
-          "scorePercent": 2,
-          "scoreSuccess": "almost-failure",
+          "scorePercent": 4,
+          "scoreSuccess": "success",
           "scoreHints": "Elastic APM integrated for distributed tracing and performance monitoring",
-          "details": "TODO: Application does not appear in elastic",
-          "scoreLabel": "Yellow"
+          "details": "src/apm.ts loads first in main.ts specifically so it can patch http/pg before anything else touches them. Properly done, not an afterthought."
         },
         {
-          "id": 70107,
+          "id": 90107,
           "title": "Log Collection (Elastic Autodiscovery Annotation)",
-          "weight": 4,
+          "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
-          "scoreSuccess": "almost-success",
+          "scoreSuccess": "success",
           "scoreHints": "Logs collected via Elastic autodiscovery annotation on pods",
-          "details": "TODO: Logs yet to be seen due to faulty monitoring platform",
-          "scoreLabel": "Green"
+          "details": "co.elastic.logs annotations in the chart, PII redacted at source before a line ever leaves the process."
         },
         {
-          "id": 70108,
+          "id": 90108,
           "title": "Monitoring Dashboard Links",
-          "weight": 4,
-          "isOptional": false,
-          "scorePercent": 0,
-          "scoreSuccess": "failure",
-          "scoreHints": "Links to monitoring dashboards added to catalog/documentation",
-          "details": "TODO: Add links to monitoring dashboards in the catalog/documentation",
-          "scoreLabel": "Red"
-        },
-        {
-          "id": 70109,
-          "title": "APM Dashboard Links",
-          "weight": 4,
+          "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
+          "scoreHints": "Links to monitoring dashboards added to catalog/documentation",
+          "details": "Kibana logs link and APM overview both in the catalog annotations, not just APM."
+        },
+        {
+          "id": 90109,
+          "title": "APM Dashboard Links",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
           "scoreHints": "Links to APM dashboards added to catalog/documentation",
-          "details": "Saw dashboard links and they load in dev env",
-          "scoreLabel": "Red"
+          "details": "Both the dashboard and the per-service APM page are linked."
         }
-      ],
-      "scorePercent": 21,
-      "scoreLabel": "Red",
-      "scoreSuccess": "failure"
+      ]
     },
     {
-      "id": 70200,
+      "id": 90200,
       "title": "Quality",
       "weight": 23,
+      "scorePercent": 91,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
       "scoreEntries": [
         {
-          "id": 70201,
+          "id": 90201,
           "title": "Bugs",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 1,
-          "scoreSuccess": "failure",
+          "scorePercent": 2,
+          "scoreSuccess": "partial",
           "scoreHints": "Reliability issues detected by static analysis",
-          "details": "Reduce bugs so far two detected",
-          "scoreLabel": "Red"
+          "details": "2 bugs on Sonar, reliability rating D - worth a look, this is the weak spot here."
         },
         {
-          "id": 70202,
+          "id": 90202,
           "title": "Vulnerabilities",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Exploitable security issues detected by static analysis",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "0 vulnerabilities, A rating."
         },
         {
-          "id": 70203,
+          "id": 90203,
           "title": "Coverage",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Percentage of code covered by automated tests",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "90.3% coverage."
         },
         {
-          "id": 70204,
+          "id": 90204,
           "title": "Duplications",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Percentage of duplicated lines of code",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "0.1% duplication."
         },
         {
-          "id": 70205,
+          "id": 90205,
           "title": "Code Smells",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Maintainability issues detected by static analysis",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "96 smells against ~20k lines, still an A maintainability rating."
         },
         {
-          "id": 70206,
+          "id": 90206,
           "title": "Hotspots",
           "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
           "scoreSuccess": "success",
           "scoreHints": "Security-sensitive code requiring manual review",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "0 hotspots, A rating."
         }
-      ],
-      "scorePercent": 87,
-      "scoreLabel": "Green",
-      "scoreSuccess": "success"
+      ]
     },
     {
-      "id": 70300,
+      "id": 90300,
       "title": "Security",
       "weight": 14,
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
       "scoreEntries": [
         {
-          "id": 70301,
+          "id": 90301,
           "title": "Security Scanning",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Automated security vulnerability scanning",
-          "details": "Automated securite scanning present",
-          "scoreLabel": "Green"
+          "details": "MegaLinter cupcake on every push, Sonar scan too."
         },
         {
-          "id": 70302,
+          "id": 90302,
           "title": "Authentication & Authorization",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
-          "scoreSuccess": "failure",
+          "scoreSuccess": "success",
           "scoreHints": "Proper identity and access management",
-          "details": "Authentication and Authorization handled by Keycloak",
-          "scoreLabel": "Red"
+          "details": "Keycloak, token verification only - this service never issues tokens itself."
         },
         {
-          "id": 70305,
+          "id": 90305,
           "title": "Dependabot Automated Dependency Updates",
           "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
           "scoreSuccess": "success",
           "scoreHints": "Dependabot PRs automatically created, reviewed and merged",
-          "details": "PRs fixed and some merged",
-          "scoreLabel": "Green"
+          "details": "Thoughtfully grouped (not the scaffold default) with documented reasoning for why majors stay separate. Better than most repos here."
         },
         {
-          "id": 70306,
+          "id": 90306,
           "title": "Single Sign-On (SSO)",
           "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
           "scoreSuccess": "success",
           "scoreHints": "Application secured with centralized Single Sign-On",
-          "details": "App secured via Keycloak",
-          "scoreLabel": "Green"
+          "details": "Keycloak, identity is entirely theirs."
         }
-      ],
-      "scorePercent": 71,
-      "scoreLabel": "Green",
-      "scoreSuccess": "almost-success"
+      ]
     },
     {
-      "id": 70500,
+      "id": 90500,
       "title": "Operations",
       "weight": 14,
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success",
       "scoreEntries": [
         {
-          "id": 70502,
+          "id": 90502,
           "title": "Support Documentation",
           "weight": 4,
           "isOptional": false,
-          "scorePercent": 2,
-          "scoreSuccess": "failure",
+          "scorePercent": 4,
+          "scoreSuccess": "success",
           "scoreHints": "Support procedures and knowledge base",
-          "details": "Some support proceedures exist",
-          "scoreLabel": "Red"
+          "details": "support.md has a real contact matrix per failure type and a common-questions section written from actual tickets, not guesses."
         },
         {
-          "id": 70505,
+          "id": 90505,
           "title": "Kubernetes Discoverability (Backstage)",
           "weight": 4,
           "isOptional": false,
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Kubernetes pods/workloads discoverable via the Backstage Kubernetes plugin",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "Label selector and namespace annotations set."
         },
         {
-          "id": 70506,
+          "id": 90506,
           "title": "ArgoCD Sync Status",
           "weight": 3,
           "isOptional": false,
           "scorePercent": 3,
           "scoreSuccess": "success",
           "scoreHints": "ArgoCD application sync status captured and visible",
-          "details": "",
-          "scoreLabel": "Green"
+          "details": "app-selector and instance-name both set."
         },
         {
-          "id": 70507,
+          "id": 90507,
           "title": "Feedback Channels",
           "weight": 3,
           "isOptional": false,
-          "scorePercent": 0,
-          "scoreSuccess": "failure",
+          "scorePercent": 3,
+          "scoreSuccess": "success",
           "scoreHints": "Configured channels for collecting user/stakeholder feedback",
-          "details": "TODO: feeback email missing in catalog",
-          "scoreLabel": "Red"
+          "details": "In-app feedback, email, and GitHub issues, each named for a different audience - not just one generic inbox."
         }
-      ],
-      "scorePercent": 50,
-      "scoreLabel": "Yellow",
-      "scoreSuccess": "partial"
+      ]
     }
   ]
 }
