@@ -1,0 +1,362 @@
+{
+  "entityRef": {
+    "kind": "component",
+    "name": "lens",
+    "namespace": "default"
+  },
+  "generatedDateTimeUtc": "2026-12-14T20:47:29.000Z",
+  "scorePercent": 98,
+  "scoreLabel": "Green",
+  "scoreSuccess": "success",
+  "scoringReviewer": "Pending team lead review meeting",
+  "scoringReviewDate": null,
+  "areaScores": [
+    {
+      "id": 90000,
+      "title": "Documentation",
+      "weight": 20,
+      "scoreEntries": [
+        {
+          "id": 90001,
+          "title": "README & Setup Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Comprehensive setup and usage documentation",
+          "details": "README covers what Lens is, signing in (and the 8-hour Identity Center limit), using it, the Claude/MCP connector, the CLI, how it is deployed at OAF (three environments, Vault keys, database), releasing, configuration, security model and troubleshooting. docs/getting-started.md has the local setup (make dev-up / make run) and the test commands.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90002,
+          "title": "Architecture Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "System architecture and design documentation",
+          "details": "docs/architecture.md: the parts (lensd, Postgres, EKS API servers as each person), how signing in works step by step, how stored sign-ins are encrypted (AES-256-GCM data keys wrapped by LENS_MASTER_KEY or KMS), key design decisions with reasons, deployment, and security boundaries. The README's 'How it is built' maps every package.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90003,
+          "title": "Project Overview",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "High-level overview describing the application's purpose, scope and audience",
+          "details": "docs/index.md: what Lens is for, who it is for, where it runs (prod, UAT, dev), owner and status. The same is in the catalog description and links.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90004,
+          "title": "Runbooks & Operations",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Operational procedures and troubleshooting guides",
+          "details": "docs/runbooks.md (dated, with an owner): environments table, releasing, rolling back (with the Git step so Argo CD does not redeploy the bad image), start-up failures, refreshing secrets after a Vault change, restarts, the database, access questions, and who to call.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90005,
+          "title": "Error Log Reference & Recovery Guide",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Common error logs documented with their meaning and recovery steps",
+          "details": "docs/error-reference.md lists real error strings with meaning and recovery, many from the first rollout on 2026-12-14: missing or malformed LENS_MASTER_KEY, the ExternalSecret ownership clash, the empty image tag, password drift, CSRF, sign-in failures and what each means for the person.",
+          "scoreLabel": "Green"
+        }
+      ],
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success"
+    },
+    {
+      "id": 90100,
+      "title": "Monitoring",
+      "weight": 29,
+      "scoreEntries": [
+        {
+          "id": 90101,
+          "title": "Application Monitoring",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Comprehensive application performance monitoring",
+          "details": "Elastic APM agent in lensd (service lens, environment dev/uat/prod) traces every request except long-lived streams and probes; errors go to Sentry. The pod logs confirm both are active on dev ('tracing requests to Elastic APM', 'reporting errors to Sentry').",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90103,
+          "title": "Alerting & Notifications",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "almost-success",
+          "scoreHints": "Proactive alerting on key metrics",
+          "details": "Sentry alerts on new and escalating issues in project lens, and a Sentry uptime monitor checks UAT's /healthz every 5 minutes (down after 3 failures). Not yet in place: the production uptime monitor, which is added when Lens is promoted to production.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90104,
+          "title": "Health Checks & Dashboards",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "almost-success",
+          "scoreHints": "Health endpoints and monitoring dashboards",
+          "details": "/healthz drives the readiness and liveness probes. Dashboards are the Kibana APM service view and Sentry, linked from the catalog; there is no Lens-specific dashboard of its own.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90105,
+          "title": "Error Tracking (Sentry)",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Sentry integration added for error tracking and reporting",
+          "details": "sentry-go in lensd: every error-level log is sent with its attributes and environment; project lens in the one-acre-fund org; sentry.io/project-slug annotation set.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90106,
+          "title": "Elastic APM Integration",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Elastic APM integrated for distributed tracing and performance monitoring",
+          "details": "go.elastic.co/apm/v2 with apmhttp wraps the HTTP server (internal/observe), pointed at apm-server-apm-server.elk:8200 in each cluster, with service name, environment and version set.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90107,
+          "title": "Log Collection (Elastic Autodiscovery Annotation)",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Logs collected via Elastic autodiscovery annotation on pods",
+          "details": "co.elastic.logs/enabled with JSON decoding (keys_under_root, message_key msg) on the pod, so lensd's structured fields are searchable in Kibana.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90108,
+          "title": "Monitoring Dashboard Links",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Links to monitoring dashboards added to catalog/documentation",
+          "details": "Catalog links: Kibana logs for dev and production (filtered to the lens pods), Sentry errors and Sentry uptime.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90109,
+          "title": "APM Dashboard Links",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Links to APM dashboards added to catalog/documentation",
+          "details": "oaf.org/apm-dashboard-dev-url and oaf.org/apm-dashboard-prod-url annotations, plus catalog links to the APM service view for dev and production.",
+          "scoreLabel": "Green"
+        }
+      ],
+      "scorePercent": 93,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success"
+    },
+    {
+      "id": 90200,
+      "title": "Quality",
+      "weight": 23,
+      "scoreEntries": [
+        {
+          "id": 90201,
+          "title": "Bugs",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Reliability issues detected by static analysis",
+          "details": "SonarCloud on main: 0 bugs, reliability A.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90202,
+          "title": "Vulnerabilities",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Exploitable security issues detected by static analysis",
+          "details": "SonarCloud on main: 0 vulnerabilities, security A. govulncheck in CI finds nothing; Go 1.26.12 and up-to-date modules.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90203,
+          "title": "Coverage",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Percentage of code covered by automated tests",
+          "details": "89.8% coverage on main (Go, from unit and end-to-end tests against kind and Postgres). The web app is excluded from the figure: it has TypeScript checks but no unit tests yet.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90204,
+          "title": "Duplications",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Percentage of duplicated lines of code",
+          "details": "0.1% duplicated lines.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90205,
+          "title": "Code Smells",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Maintainability issues detected by static analysis",
+          "details": "Maintainability A (technical debt ratio 0.5%). About 460 code smells, mostly cognitive-complexity warnings on long handlers; none blocking.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90206,
+          "title": "Hotspots",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Security-sensitive code requiring manual review",
+          "details": "0 open security hotspots, 100% reviewed (security review rating A).",
+          "scoreLabel": "Green"
+        }
+      ],
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success"
+    },
+    {
+      "id": 90300,
+      "title": "Security",
+      "weight": 14,
+      "scoreEntries": [
+        {
+          "id": 90301,
+          "title": "Security Scanning",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Automated security vulnerability scanning",
+          "details": "Every PR: SonarCloud, MegaLinter (actionlint, hadolint, shellcheck, markdownlint, Gitleaks, Trivy), govulncheck, GitGuardian, a Gitleaks scan of the whole Git history including merge commits, and CodeRabbit review.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90302,
+          "title": "Authentication & Authorization",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Proper identity and access management",
+          "details": "Sign-in through OAF's AWS IAM Identity Center only (the portal is pinned). Every Kubernetes request runs as the signed-in person, so EKS access entries and RBAC decide what they can do; Lens has no permissions of its own. Admin settings need an email proven through the trusted portal. Sessions are HttpOnly/Secure/SameSite cookies; changing requests need the X-Lens header; MCP connectors use OAuth with PKCE.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90305,
+          "title": "Dependabot Automated Dependency Updates",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Dependabot PRs automatically created, reviewed and merged",
+          "details": "Dependabot covers GitHub Actions, Go modules (grouped), the web app's npm packages (grouped) and the Docker base images, weekly. Its PRs are reviewed by CI (including a Docker image build) and merged; all of the first batch were merged on 2026-12-14.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90306,
+          "title": "Single Sign-On (SSO)",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Application secured with centralized Single Sign-On",
+          "details": "Single sign-on through AWS IAM Identity Center (oneacrefund.awsapps.com), the same sign-in people use for the AWS console. No passwords of Lens's own.",
+          "scoreLabel": "Green"
+        }
+      ],
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success"
+    },
+    {
+      "id": 90500,
+      "title": "Operations",
+      "weight": 14,
+      "scoreEntries": [
+        {
+          "id": 90502,
+          "title": "Support Documentation",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Support procedures and knowledge base",
+          "details": "docs/support.md (how to get help, what to include, escalation by severity, and that kubectl with the same role still works when Lens is down) and docs/runbooks.md.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90505,
+          "title": "Kubernetes Discoverability (Backstage)",
+          "weight": 4,
+          "isOptional": false,
+          "scorePercent": 4,
+          "scoreSuccess": "success",
+          "scoreHints": "Kubernetes pods/workloads discoverable via the Backstage Kubernetes plugin",
+          "details": "backstage.io/kubernetes-label-selector app.kubernetes.io/instance=lens and kubernetes-namespace golden-path; the chart labels match, so the pods show on the Kubernetes tab.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90506,
+          "title": "ArgoCD Sync Status",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "ArgoCD application sync status captured and visible",
+          "details": "argocd/app-selector app=lens and argocd/instance-name primary, as for the other golden-path services.",
+          "scoreLabel": "Green"
+        },
+        {
+          "id": 90507,
+          "title": "Feedback Channels",
+          "weight": 3,
+          "isOptional": false,
+          "scorePercent": 3,
+          "scoreSuccess": "success",
+          "scoreHints": "Configured channels for collecting user/stakeholder feedback",
+          "details": "A Feedback link in Lens's sidebar (LENS_FEEDBACK_URL, email to the owner), the Backstage Feedback tab (feedback/type MAIL) and the support channel.",
+          "scoreLabel": "Green"
+        }
+      ],
+      "scorePercent": 100,
+      "scoreLabel": "Green",
+      "scoreSuccess": "success"
+    }
+  ]
+}
