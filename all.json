@@ -4,12 +4,12 @@
       "kind": "component",
       "name": "abarimyi-api"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.300Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.279Z",
     "scorePercent": 94,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.300Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.279Z",
     "areaScores": [
       {
         "id": 90000,
@@ -53,12 +53,12 @@
       "kind": "component",
       "name": "abarimyi-office"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.301Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
     "scorePercent": 95,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.301Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
     "areaScores": [
       {
         "id": 90000,
@@ -102,12 +102,12 @@
       "kind": "component",
       "name": "client-360"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.301Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
     "scorePercent": 13,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.301Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
     "areaScores": [
       {
         "id": 90000,
@@ -151,12 +151,12 @@
       "kind": "component",
       "name": "hr-support-api"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.302Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
     "scorePercent": 54,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.302Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
     "areaScores": [
       {
         "id": 90000,
@@ -200,12 +200,12 @@
       "kind": "component",
       "name": "hr-support-web"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.302Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
     "scorePercent": 59,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.302Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
     "areaScores": [
       {
         "id": 90000,
@@ -247,14 +247,63 @@
   {
     "entityRef": {
       "kind": "component",
+      "name": "lens"
+    },
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.281Z",
+    "scorePercent": 98,
+    "scoreLabel": "Green",
+    "scoreSuccess": "success",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.281Z",
+    "areaScores": [
+      {
+        "id": 90000,
+        "title": "Documentation",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90100,
+        "title": "Monitoring",
+        "scorePercent": 93,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90200,
+        "title": "Quality",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90300,
+        "title": "Security",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      },
+      {
+        "id": 90500,
+        "title": "Operations",
+        "scorePercent": 100,
+        "scoreLabel": "Green",
+        "scoreSuccess": "success"
+      }
+    ]
+  },
+  {
+    "entityRef": {
+      "kind": "component",
       "name": "mabza"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.302Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
     "scorePercent": 34,
     "scoreLabel": "Yellow",
     "scoreSuccess": "almost-failure",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.302Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
     "areaScores": [
       {
         "id": 100000,
@@ -298,12 +347,12 @@
       "kind": "component",
       "name": "mbaza"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.302Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
     "scorePercent": 73,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.302Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
     "areaScores": [
       {
         "id": 80000,
@@ -347,12 +396,12 @@
       "kind": "component",
       "name": "mbaza-core"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.302Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
     "scorePercent": 85,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.302Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
     "areaScores": [
       {
         "id": 80000,
@@ -396,12 +445,12 @@
       "kind": "component",
       "name": "recruitmentplatform-backend"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.303Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
     "scorePercent": 77,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.303Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
     "areaScores": [
       {
         "id": 60000,
@@ -445,12 +494,12 @@
       "kind": "component",
       "name": "recruitmentplatform-frontend"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.303Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
     "scorePercent": 80,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.303Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
     "areaScores": [
       {
         "id": 50000,
@@ -494,12 +543,12 @@
       "kind": "component",
       "name": "wimbi"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.303Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
     "scorePercent": 91,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.303Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
     "areaScores": [
       {
         "id": 90000,
@@ -543,12 +592,12 @@
       "kind": "component",
       "name": "zs-cockpit-api"
     },
-    "generatedDateTimeUtc": "2026-12-10T00:03:38.303Z",
+    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
     "scorePercent": 291,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
-    "scoringReviewer": "abbas-abdulganiy",
-    "scoringReviewDate": "2026-12-10T00:03:38.303Z",
+    "scoringReviewer": "MurungaKibaara",
+    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
     "areaScores": [
       {
         "id": 70000,
