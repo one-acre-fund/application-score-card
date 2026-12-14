@@ -220,7 +220,7 @@
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Percentage of duplicated lines of code",
-          "details": "0.1% duplicated lines.",
+          "details": "0.0% duplicated lines.",
           "scoreLabel": "Green"
         },
         {
@@ -231,7 +231,7 @@
           "scorePercent": 4,
           "scoreSuccess": "success",
           "scoreHints": "Maintainability issues detected by static analysis",
-          "details": "Maintainability A (technical debt ratio 0.5%). About 460 code smells, mostly cognitive-complexity warnings on long handlers; none blocking.",
+          "details": "0 code smells, maintainability A, technical debt ratio 0.0%. The 461 Sonar first reported were cleared on 2026-12-14/15 (complex functions split into named helpers, read-only props, no nested ternaries); deliberate exceptions are marked in the code with their reason, and table-driven tests are exempt from the complexity and parameter-count rules.",
           "scoreLabel": "Green"
         },
         {
