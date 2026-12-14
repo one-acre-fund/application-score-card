@@ -4,12 +4,12 @@
       "kind": "component",
       "name": "abarimyi-api"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.279Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.199Z",
     "scorePercent": 94,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.279Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.199Z",
     "areaScores": [
       {
         "id": 90000,
@@ -53,12 +53,12 @@
       "kind": "component",
       "name": "abarimyi-office"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.199Z",
     "scorePercent": 95,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.199Z",
     "areaScores": [
       {
         "id": 90000,
@@ -102,12 +102,12 @@
       "kind": "component",
       "name": "client-360"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.200Z",
     "scorePercent": 13,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.200Z",
     "areaScores": [
       {
         "id": 90000,
@@ -151,12 +151,12 @@
       "kind": "component",
       "name": "hr-support-api"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.200Z",
     "scorePercent": 54,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.200Z",
     "areaScores": [
       {
         "id": 90000,
@@ -200,12 +200,12 @@
       "kind": "component",
       "name": "hr-support-web"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.280Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.200Z",
     "scorePercent": 59,
     "scoreLabel": "Yellow",
     "scoreSuccess": "partial",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.280Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.200Z",
     "areaScores": [
       {
         "id": 90000,
@@ -249,12 +249,12 @@
       "kind": "component",
       "name": "lens"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.281Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.201Z",
     "scorePercent": 98,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.281Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.201Z",
     "areaScores": [
       {
         "id": 90000,
@@ -298,12 +298,12 @@
       "kind": "component",
       "name": "mabza"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.201Z",
     "scorePercent": 34,
     "scoreLabel": "Yellow",
     "scoreSuccess": "almost-failure",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.201Z",
     "areaScores": [
       {
         "id": 100000,
@@ -347,12 +347,12 @@
       "kind": "component",
       "name": "mbaza"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.202Z",
     "scorePercent": 73,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.202Z",
     "areaScores": [
       {
         "id": 80000,
@@ -396,12 +396,12 @@
       "kind": "component",
       "name": "mbaza-core"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.201Z",
     "scorePercent": 85,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.201Z",
     "areaScores": [
       {
         "id": 80000,
@@ -445,12 +445,12 @@
       "kind": "component",
       "name": "recruitmentplatform-backend"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.282Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.202Z",
     "scorePercent": 77,
     "scoreLabel": "Green",
     "scoreSuccess": "almost-success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.282Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.202Z",
     "areaScores": [
       {
         "id": 60000,
@@ -494,12 +494,12 @@
       "kind": "component",
       "name": "recruitmentplatform-frontend"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.202Z",
     "scorePercent": 80,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.202Z",
     "areaScores": [
       {
         "id": 50000,
@@ -543,12 +543,12 @@
       "kind": "component",
       "name": "wimbi"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.202Z",
     "scorePercent": 91,
     "scoreLabel": "Green",
     "scoreSuccess": "success",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.202Z",
     "areaScores": [
       {
         "id": 90000,
@@ -592,12 +592,12 @@
       "kind": "component",
       "name": "zs-cockpit-api"
     },
-    "generatedDateTimeUtc": "2026-12-14T20:53:54.283Z",
+    "generatedDateTimeUtc": "2026-12-14T22:46:42.202Z",
     "scorePercent": 291,
     "scoreLabel": "Red",
     "scoreSuccess": "failure",
     "scoringReviewer": "MurungaKibaara",
-    "scoringReviewDate": "2026-12-14T20:53:54.283Z",
+    "scoringReviewDate": "2026-12-14T22:46:42.202Z",
     "areaScores": [
       {
         "id": 70000,
