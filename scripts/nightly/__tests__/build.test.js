@@ -117,3 +117,12 @@ describe('selectors', () => {
     expect(mentions('clensing', 'lens')).toBe(false);
   });
 });
+
+describe('per-entity files for the Score tab', () => {
+  test('written lower-cased under <namespace>/component/', () => {
+    const root = fixture({ components: [comp('Lens')], signals: { Lens: {} } });
+    build({ root });
+    const file = path.join(root, 'default/component/lens.json');
+    expect(JSON.parse(fs.readFileSync(file, 'utf8')).entityRef.name).toBe('Lens');
+  });
+});

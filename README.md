@@ -49,7 +49,7 @@ How results combine, per check:
 - If a source did not run that night, its checks keep the self-review value.
 - When the job can't see your evidence (for example alerting set up in Kibana), set `"override": true` on that entry with the evidence in `details`. The review value then wins, and the override is listed in `generated/summary.json` for the review meeting.
 
-Scripts: `scripts/nightly/collect.js` writes `generated/catalog.json` and `generated/signals.json`; `scripts/nightly/build.js` merges them with `entity-scores/` and writes `all.json`, `generated/entities/<name>.json`, `generated/summary.json` and `generated/history/<date>.json`. A merged self-review PR reruns `build.js` on the last nightly snapshot, so automated results stay on the board between nightly runs.
+Scripts: `scripts/nightly/collect.js` writes `generated/catalog.json` and `generated/signals.json`; `scripts/nightly/build.js` merges them with `entity-scores/` and writes `all.json`, `default/component/<name>.json` (read by the entity Score tab), `generated/entities/<name>.json`, `generated/summary.json` and `generated/history/<date>.json`. A merged self-review PR reruns `build.js` on the last nightly snapshot, so automated results stay on the board between nightly runs.
 
 ```bash
 npm run nightly:build            # rebuild from the committed snapshot

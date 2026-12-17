@@ -213,7 +213,7 @@ class PRMergeProcessor {
     
     try {
       // Check if all.json has changes
-      const paths = ['all.json', ...changedFiles, ...(fs.existsSync('generated') ? ['generated'] : [])];
+      const paths = ['all.json', ...changedFiles, ...['generated', 'default'].filter(dir => fs.existsSync(dir))];
       const hasChanges = this.hasGitChanges(paths.join(' '));
       
       if (!hasChanges) {

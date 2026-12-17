@@ -281,6 +281,16 @@ function build({ root = '.', history = false, now = new Date() } = {}) {
 
   fs.writeFileSync(path.join(root, 'all.json'), JSON.stringify(entities.map(toScoreCard), null, 2));
 
+  // The plugin's entity "Score" tab fetches <jsonDataUrl><namespace>/<kind>/<name>.json
+  // (lower-cased), not all.json.
+  const perEntityDir = path.join(root, 'default', 'component');
+  fs.rmSync(perEntityDir, { recursive: true, force: true });
+  for (const entity of entities) {
+    const dir = path.join(root, (entity.entityRef.namespace || 'default').toLowerCase(), 'component');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, `${entity.entityRef.name.toLowerCase()}.json`), JSON.stringify(toScoreCard(entity), null, 2) + '\n');
+  }
+
   const entitiesDir = path.join(generatedDir, 'entities');
   fs.rmSync(entitiesDir, { recursive: true, force: true });
   fs.mkdirSync(entitiesDir, { recursive: true });
