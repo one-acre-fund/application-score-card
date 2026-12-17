@@ -29,6 +29,35 @@ This document outlines the process for developers and entity owners to perform s
 4. Script updates the main `all.json` file with aggregated scores
 5. Updated scores become visible in the Backstage score-card plugin
 
+Only the review files changed in the PR get the merger as `scoringReviewer` and a new `scoringReviewDate`; other components keep theirs.
+
+### 4. Nightly Automated Checks (Jenkins)
+The Jenkins job `nfr-scorecard` (`jobs/reporting/nfrScorecard.jenkinsFile` in `one-acre-fund/jenkins-jobs`) runs every night inside eks-prod and scores 73 of the 100 points without a review, for every Component in the Backstage catalog, reviewed or not:
+
+| Area | Automated checks | Source |
+|------|------------------|--------|
+| Documentation | README | GitHub |
+| Monitoring | all 8 checks | Prometheus, Grafana and Prometheus alert rules, pod probes, Elasticsearch logs and APM, Sentry, catalog annotations |
+| Quality | all 6 checks | SonarCloud (`sonarqube.org/project-key`) |
+| Security | Security Scanning, Dependabot | GitHub (code scanning, Dependabot), SonarCloud security rating |
+| Operations | Kubernetes Discoverability, ArgoCD Sync, Feedback | pods on eks-prod, Argo CD, catalog annotations |
+
+Architecture, Project Overview, Runbooks, Error Log Reference, Authentication & Authorization, SSO and Support Documentation stay review-only, so a component needs a review to reach the 80-point pass mark.
+
+How results combine, per check:
+- An automated result replaces the self-review value. The review text is kept next to it.
+- If a source did not run that night, its checks keep the self-review value.
+- When the job can't see your evidence (for example alerting set up in Kibana), set `"override": true` on that entry with the evidence in `details`. The review value then wins, and the override is listed in `generated/summary.json` for the review meeting.
+
+Scripts: `scripts/nightly/collect.js` writes `generated/catalog.json` and `generated/signals.json`; `scripts/nightly/build.js` merges them with `entity-scores/` and writes `all.json`, `default/component/<name>.json` (read by the entity Score tab), `generated/entities/<name>.json`, `generated/summary.json` and `generated/history/<date>.json`. A merged self-review PR reruns `build.js` on the last nightly snapshot, so automated results stay on the board between nightly runs.
+
+```bash
+npm run nightly:build            # rebuild from the committed snapshot
+GITHUB_TOKEN=... BACKSTAGE_URL=... BACKSTAGE_TOKEN=... npm run nightly:collect
+```
+
+The scoring rules are in `scripts/nightly/lib/rubric.js`.
+
 ## File Structure
 ```
 self-review-process/
@@ -47,7 +76,7 @@ self-review-process/
 ## Rules and Guidelines
 
 ### Scoring Guidelines
-- Scores must be between 0-100
+- Each entry's `scorePercent` is the points earned, from 0 up to that entry's `weight` (a weight-4 check scores 0-4). It is not a percentage; validation rejects values above the weight.
 - Provide detailed comments for scores below 50
 - Unknown/Not Applicable items should use `scoreSuccess: "unknown"`
 - Optional items should be marked with `isOptional: true`

@@ -11,6 +11,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 const { ScoreValidator } = require('./validate-scores');
 const { ScoreCalculator } = require('./calculate-scores');
+const { build } = require('./nightly/build');
 
 class PRMergeProcessor {
   constructor() {
@@ -44,13 +45,13 @@ class PRMergeProcessor {
       }
 
       // Calculate and update scores
-      const calculationResult = await this.updateScores();
+      const calculationResult = await this.updateScores(entityScoreFiles);
       if (!calculationResult.success) {
         return calculationResult;
       }
 
       // Commit updated all.json if there are changes
-      await this.commitUpdatedScores();
+      await this.commitUpdatedScores(entityScoreFiles);
 
       console.log('✅ PR merge processing completed successfully!');
       return { 
@@ -147,19 +148,32 @@ class PRMergeProcessor {
     return { success: true };
   }
 
-  async updateScores() {
+  async updateScores(changedFiles = []) {
     console.log('\\n🔢 Calculating and updating scores...');
     
     // Get GitHub username from environment or git config
     const reviewer = this.getReviewer();
     console.log(`📝 Reviewer: ${reviewer}`);
-    
+
+    // Only the reviews this PR changed get the new reviewer and date. Stamping
+    // every file made every component look reviewed by whoever merged last.
+    this.stampReviewer(changedFiles, reviewer);
+
+    // With a nightly snapshot present, rebuild from it so the automated checks
+    // stay in all.json; otherwise fall back to the review-only calculator.
+    if (fs.existsSync('generated/catalog.json') && fs.existsSync('generated/signals.json')) {
+      try {
+        const { entities } = build({ root: '.' });
+        return { success: true, totalEntities: entities.length, errors: [] };
+      } catch (error) {
+        return { success: false, error: `Score build failed: ${error.message}` };
+      }
+    }
+
     const calculator = new ScoreCalculator({
       entityScoresDir: './entity-scores',
       outputFile: './all.json',
-      verbose: true,
-      reviewer: reviewer,
-      updateTimestamp: true
+      verbose: true
     });
 
     try {
@@ -183,12 +197,24 @@ class PRMergeProcessor {
     }
   }
 
-  async commitUpdatedScores() {
+  stampReviewer(files, reviewer) {
+    const now = new Date().toISOString();
+    for (const file of files) {
+      const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data.scoringReviewer = reviewer;
+      data.scoringReviewDate = now;
+      data.generatedDateTimeUtc = now;
+      fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+    }
+  }
+
+  async commitUpdatedScores(changedFiles = []) {
     console.log('\\n📤 Committing updated scores...');
     
     try {
       // Check if all.json has changes
-      const hasChanges = this.hasGitChanges('./all.json');
+      const paths = ['all.json', ...changedFiles, ...['generated', 'default'].filter(dir => fs.existsSync(dir))];
+      const hasChanges = this.hasGitChanges(paths.join(' '));
       
       if (!hasChanges) {
         console.log('ℹ️  No changes to all.json, skipping commit');
@@ -200,10 +226,12 @@ class PRMergeProcessor {
       execSync('git config --global user.name "GitHub Action"', { stdio: 'inherit' });
       
       // Add and commit the updated all.json
-      execSync('git add all.json', { stdio: 'inherit' });
+      execSync(`git add ${paths.join(' ')}`, { stdio: 'inherit' });
       execSync('git commit -m "🤖 Update aggregated scores from entity assessments [skip ci]"', { stdio: 'inherit' });
       
       // Push the commit
+      // The nightly Jenkins job also pushes to main
+      execSync('git pull --rebase origin main', { stdio: 'inherit' });
       execSync('git push origin main', { stdio: 'inherit' });
       
       console.log('✅ Updated scores committed and pushed to main branch');
