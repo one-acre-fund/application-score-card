@@ -141,10 +141,21 @@ class ScoreValidator {
       this.addError(`${prefix}.id must be a number`);
     }
 
+    // scorePercent holds the points earned out of the entry's weight, not a percentage
+    const max = typeof entry.weight === 'number' ? entry.weight : 100;
     if (entry.scorePercent !== null && entry.scorePercent !== undefined) {
-      if (typeof entry.scorePercent !== 'number' || entry.scorePercent < 0 || entry.scorePercent > 100) {
-        this.addError(`${prefix}.scorePercent must be a number between 0-100`);
+      if (typeof entry.scorePercent !== 'number' || entry.scorePercent < 0) {
+        this.addError(`${prefix}.scorePercent must be a number of points between 0 and ${max}`);
+      } else if (entry.scorePercent > max) {
+        this.addError(`${prefix}.scorePercent is ${entry.scorePercent}, but this check is worth ${max} points. Enter the points earned (0-${max}), not a percentage.`);
       }
+    }
+
+    if (entry.override !== undefined && typeof entry.override !== 'boolean') {
+      this.addError(`${prefix}.override must be true or false`);
+    }
+    if (entry.override === true && (!entry.details || entry.details.includes('TODO:'))) {
+      this.addError(`${prefix}: override is set, so details must give the evidence the nightly checks cannot see`);
     }
 
     if (!['success', 'almost-success', 'partial', 'almost-failure', 'failure', 'unknown'].includes(entry.scoreSuccess)) {
@@ -152,8 +163,8 @@ class ScoreValidator {
     }
 
     // Validate score consistency
-    if (entry.scorePercent !== null && entry.scoreSuccess !== 'unknown') {
-      const expectedCategory = this.getScoreCategory(entry.scorePercent);
+    if (entry.scorePercent !== null && entry.scorePercent !== undefined && entry.scoreSuccess !== 'unknown') {
+      const expectedCategory = this.getScoreCategory(Math.round(max ? (entry.scorePercent / max) * 100 : entry.scorePercent));
       if (expectedCategory !== entry.scoreSuccess) {
         this.addWarning(`${prefix}: scorePercent (${entry.scorePercent}) suggests '${expectedCategory}' but scoreSuccess is '${entry.scoreSuccess}'`);
       }
