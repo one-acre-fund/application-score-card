@@ -233,6 +233,12 @@ function dataIssues(catalog, reviews, signals) {
   for (const [name, review] of reviews) {
     if (!names.has(name)) issues.push({ entity: name, kind: 'review-not-in-catalog', message: `${review.file} has no matching component in the Backstage catalog` });
   }
+  const seen = new Map();
+  for (const component of catalog.components) {
+    const lower = component.name.toLowerCase();
+    if (seen.has(lower)) issues.push({ entity: component.name, kind: 'duplicate-name', message: `differs from ${seen.get(lower)} only by case; they share one Score tab file` });
+    seen.set(lower, component.name);
+  }
   for (const component of catalog.components) {
     const k8s = signals && signals.components[component.name] && signals.components[component.name].kubernetes;
     if (k8s && k8s.selectorError) issues.push({ entity: component.name, kind: 'bad-selector', message: `kubernetes selector "${k8s.selector}": ${k8s.selectorError}` });
